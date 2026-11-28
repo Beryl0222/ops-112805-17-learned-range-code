@@ -1,0 +1,122 @@
+{
+  "model_id": "orbit-12",
+  "symbol_ids": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "total": 19,
+  "tables": {
+    "clear": {
+      "negative": [
+        1,
+        7,
+        4,
+        7,
+        1,
+        1
+      ],
+      "nonnegative": [
+        1,
+        2,
+        12,
+        4,
+        1,
+        2
+      ]
+    },
+    "noise": {
+      "negative": [
+        10,
+        7,
+        4,
+        1,
+        1,
+        1
+      ],
+      "nonnegative": [
+        1,
+        1,
+        12,
+        4,
+        1,
+        1
+      ]
+    }
+  },
+  "shape": [
+    3,
+    4
+  ],
+  "tensor": [
+    0,
+    1,
+    -2,
+    -22,
+    9,
+    2,
+    -1,
+    0,
+    0,
+    1,
+    -2,
+    17
+  ],
+  "block_headers": [
+    {
+      "id": "k0",
+      "start": 0,
+      "end": 4,
+      "context_from": null,
+      "table_ids": [
+        "clear",
+        "noise",
+        "clear",
+        "noise"
+      ]
+    },
+    {
+      "id": "k1",
+      "start": 4,
+      "end": 8,
+      "context_from": "k0",
+      "table_ids": [
+        "noise",
+        "clear",
+        "noise",
+        "clear"
+      ]
+    },
+    {
+      "id": "k2",
+      "start": 8,
+      "end": 12,
+      "context_from": null,
+      "table_ids": [
+        "noise",
+        "clear",
+        "noise",
+        "clear"
+      ]
+    }
+  ],
+  "scenarios": {
+    "arrival_order": [
+      "k1",
+      "k2",
+      "k0"
+    ],
+    "corruption": {
+      "block": "k0",
+      "byte_offset": 0,
+      "xor_mask": 1
+    },
+    "short_total": 4
+  },
+  "limits": {
+    "cdf_entries": 18,
+    "scratch_bytes": 8192
+  }
+}
